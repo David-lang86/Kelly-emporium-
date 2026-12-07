@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kelly Emporium - Lagos</title>
+<meta name="theme-color" content="#8B4513">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#FFF8E1;color:#4A2C0A}
+.hidden{display:none!important}.landing{max-width:420px;margin:20px auto;padding:20px;text-align:center}
+.logo{font-size:50px}.landing h1{color:#8B4513;font-size:32px;margin:10px 0}
+.adBox{background:linear-gradient(135deg,#8B4513,#D2691E);color:#FFF8E1;padding:16px;border-radius:16px;margin:12px 0;text-align:center}
+.adBox h2{margin:0;font-size:22px}.adBox p{margin:6px 0;font-size:14px}
+.adRow{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}.adRow span{background:#FFF8E1;color:#8B4513;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.cardBox{background:#FFFEF5;padding:18px;border-radius:18px;box-shadow:0 4px 12px rgba(139,69,19,.15);margin:12px 0;text-align:left;border:1px solid #F5DEB3}
+input,select,textarea{width:100%;padding:13px;margin:8px 0;border:1px solid #E8C88A;border-radius:10px;font-size:16px;background:#FFFEF5}
+.btn{width:100%;padding:14px;border:none;border-radius:10px;background:#8B4513;color:#FFF8E1;font-size:16px;font-weight:bold;cursor:pointer;margin:6px 0}
+.btn2{background:#A67C00}.btnGreen{background:#25D366}.btnCall{background:#8B4513}.btnAlt{background:#D2691E}
+.top{background:#8B4513;color:#FFF8E1;padding:14px;display:flex;justify-content:space-between;align-items:center;font-size:18px;cursor:pointer}
+.tabs{display:flex;overflow-x:auto;background:#FFFEF5;box-shadow:0 2px 6px rgba(139,69,19,.15)}
+.tabs button{border:none;background:none;padding:13px 15px;white-space:nowrap;font-weight:bold;cursor:pointer;color:#8B4513}
+.tabs button.active{color:#8B4513;border-bottom:3px solid #D2691E}
+.wrap{max-width:900px;margin:auto;padding:12px}.banner{background:#F5DEB3;padding:16px;border-radius:14px;margin-bottom:12px;color:#4A2C0A}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:#FFFEF5;border-radius:14px;overflow:hidden;box-shadow:0 3px 10px rgba(139,69,19,.12);border:1px solid #F5DEB3}
+.card img{width:100%;height:150px;object-fit:cover}.card .in{padding:12px}
+.price{color:#8B4513;font-weight:bold;font-size:18px}.old{text-decoration:line-through;color:#999;margin-right:8px}
+.cart-item{background:#FFFEF5;padding:12px;border-radius:12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;border:1px solid #F5DEB3}
+.warnBox{background:#FFF3CD;border:1px solid #D2691E;padding:12px;border-radius:12px;margin:10px 0}
+.bankBox{background:#FFF8E1;border:1px solid #8B4513;padding:12px;border-radius:12px;margin:10px 0}
+.progressBg{background:#F5DEB3;height:18px;border-radius:20px;overflow:hidden}.progressFill{background:#8B4513;height:100%;width:0%;transition:.5s}
+.profileBox,.histItem{background:#FFFEF5;padding:12px;border-radius:12px;margin:8px 0;box-shadow:0 2px 6px rgba(139,69,19,.08);border:1px solid #F5DEB3}
+.callLink{display:block;text-align:center;background:#8B4513;color:#FFF8E1;padding:14px;border-radius:10px;text-decoration:none;font-weight:bold;margin:6px 0}
+.installBar{background:#A67C00;color:#fff;padding:12px;border-radius:12px;margin:10px 0;text-align:center;font-weight:bold}
+</style></head>
+<body>
+<div id="landing" class="landing"><div class="logo">🥖</div><h1>Kelly Emporium</h1><p>Fresh Bread - Lagos & Ogun Only</p>
+<div class="installBar">📱 To make it an App: Tap ⋮ or Share > Add to Home Screen</div>
+<div class="adBox"><h2>🔥 FRESH BREAD EVERY DAY!</h2><p>Hot Agege Bread, Suya Combo & Family Breakfast Box<br>Delivered in 40 Minutes - Lagos & Ogun</p><div class="adRow"><span>✅ 100% Fresh</span><span>🚀 Fast Delivery</span><span>💰 Pay on Delivery</span></div><p style="font-weight:bold;margin-top:10px">⭐ Order Now - First Order Gets Special Combo Price!</p></div>
+<div class="adBox" style="background:linear-gradient(135deg,#A67C00,#DAA520)"><h2>🎉 COMBO DEALS - SAVE UP TO ₦3,000!</h2><p>Bread + Suya • Bread + Akara • Bread + Chicken<br>Family Breakfast Box - Only ₦12,000</p></div>
+<div class="cardBox"><h3>Create Account</h3><input id="suName" placeholder="Full Name"><input id="suPhone" placeholder="Phone e.g 07048554103" type="tel"><input id="suPass" placeholder="Create Password" type="password"><button class="btn" onclick="signup()">Create Account</button></div>
+<div class="cardBox"><h3>Login</h3><input id="liPhone" placeholder="Phone" type="tel"><input id="liPass" placeholder="Password" type="password"><button class="btn btnAlt" onclick="login()">Login</button></div>
+<p style="font-size:13px;color:#8B4513">By using this app you agree to call to confirm your order.<br>📞 Need help? Call 07048554103 | WhatsApp us anytime!</p></div>
+<div id="mainApp" class="hidden">
+<div class="top"><b id="logoBtn">🥖 Kelly Emporium</b><span onclick="show('cart')">🛒 <b id="cartCount">0</b></span></div>
+<div class="tabs"><button class="active" onclick="show('home',this)">🍞 Bread (8)</button><button onclick="show('combo',this)">🔥 Combo (6)</button><button onclick="show('cart',this)">🛒 Cart</button><button onclick="show('track',this)">📍 Track</button><button onclick="show('profile',this)">👤 My Profile</button></div>
+<div class="wrap">
+<div id="home"><div class="banner"><h2>Welcome, <span class="userName"></span></h2><p>Fresh - Lagos & Ogun Only - Golden Brown, Soft & Sweet</p></div><div id="breadList" class="grid"></div></div>
+<div id="combo" class="hidden"><h2>Combo Deals - 6 Combos</h2><div id="comboList" class="grid"></div></div>
+<div id="cart" class="hidden"><h2>Your Cart</h2><div id="cartItems"></div><h3>Total: <span id="cartTotal">₦0</span></h3>
+<input id="cName" placeholder="Full Name"><input id="cPhone" placeholder="Phone"><select id="cState"><option value="">Select State</option><option>Lagos</option><option>Ogun State</option></select><input id="cArea" placeholder="Area"><textarea id="cAddr" placeholder="Full Address"></textarea>
+<select id="cPay" onchange="showBank()"><option>Pay on Delivery</option><option>Bank Transfer</option><option>Card</option></select>
+<div id="bankDetails" class="bankBox hidden"><b>Bank Transfer</b><br>Account: <b>7048554103</b> <button onclick="copyAcct()">Copy</button><br>Name: <b>Sunday Tukoka David</b> - OPay<br><b style="color:#8B4513">IMPORTANT: After transfer, you MUST send your receipt and call us to confirm before we prepare your order.</b><br><button class="btn btnGreen" onclick="sendReceipt()">Send Receipt on WhatsApp</button><a class="callLink" href="tel:+2347048554103">📞 TAP TO CALL TO CONFIRM - 07048554103</a></div>
+<div id="podDetails" class="warnBox"><b>Pay on Delivery - Confirmation Required</b><br>After placing your order, please call <b>07048554103</b> to confirm your order is real. We will not dispatch the rider until you confirm.</div>
+<button class="btn btn2" onclick="placeOrder()">Place Order</button><div id="orderMsg"></div></div>
+<div id="track" class="hidden"><h2>Track Delivery</h2><div id="trackEmpty"><p>No order yet.</p></div><div id="trackBox" class="hidden"><div class="progressWrap"><b>Order <span id="tOrderNo"></span></b><br><small>Ordered at <span id="tOrderTime"></span></small><div id="confirmBox" class="warnBox"><b id="confirmTitle">Awaiting Confirmation</b><p id="confirmText"></p><button class="btn btnGreen" onclick="sendReceipt()">Send Receipt on WhatsApp</button><a class="callLink" href="tel:+2347048554103">📞 TAP TO CALL TO CONFIRM - 07048554103</a></div><div style="margin:12px 0"><div class="progressBg"><div class="progressFill" id="progressFill"></div></div><p id="progressPct"></p><p id="progressMins"></p></div><p id="trackStatus"></p><a class="callLink" href="tel:+2348107471384">📞 TAP TO CALL DELIVERY MAN - 08107471384</a></div></div></div>
+<div id="profile" class="hidden"><h2>My Profile</h2><div class="profileBox"><b>Name:</b> <span class="userName"></span><br><b>Phone:</b> <span id="pPhone"></span><br><b>Total Orders:</b> <span id="pOrders">0</span><br><b>Total Spent:</b> <span id="pSpent">₦0</span><br><button class="btn" onclick="logout()">Logout</button></div><h3>My Order History</h3><div id="myHistory"></div></div>
+<div id="admin" class="hidden"><h2>Admin - Owner Only</h2><div id="adminLogin"><input id="adminPass" type="password" placeholder="Admin Password"><button class="btn" onclick="adminLogin()">Login</button></div><div id="adminPanel" class="hidden"><p>All Users: <span id="allUsers">0</span> | All Orders: <span id="orderCount">0</span> | Revenue: <span id="revenue">₦0</span></p><p style="background:#FFF3CD;padding:10px;border-radius:10px"><b>Admin Rule:</b> Do NOT prepare any order until you have confirmed payment on your bank app (for Bank Transfer) or confirmed by phone call (for Pay on Delivery).</p><h3>All Users</h3><div id="allUsersList"></div><h3>All Orders - Confirm Here</h3><div id="allOrdersList"></div><div id="adminProducts"></div><button class="btn" onclick="show('home')">Back</button></div></div>
+</div>
+</div>
+<script>
+const DB_URL = "https://kelly-emporium-default-rtdb.firebaseio.com";
+function getLocalUsers(){ try{return JSON.parse(localStorage.getItem('kelly_users')||'{}')}catch(e){return{}} }
+function saveLocalUser(u){ let all=getLocalUsers(); all[u.phone]=u; localStorage.setItem('kelly_users', JSON.stringify(all)); }
+async function dbGet(path){ let r=await fetch(DB_URL+"/"+path+".json"); return await r.json(); }
+async function dbSet(path,data){ let r=await fetch(DB_URL+"/"+path+".json",{method:"PUT",body:JSON.stringify(data),headers:{"Content-Type":"application/json"}}); return await r.json(); }
+async function dbPatch(path,data){ let r=await fetch(DB_URL+"/"+path+".json",{method:"PATCH",body:JSON.stringify(data),headers:{"Content-Type":"application/json"}}); return await r.json(); }
+function syncToCloud(user){ try{ dbSet('users/'+user.phone, user); }catch(e){} }
+let products=[
+{id:1,name:"Agege Bread",cat:"bread",price:1500,desc:"Soft, sweet, classic Agege",img:"https://images.unsplash.com/photo-1509440159596-0249088772ff?w=500"},
+{id:2,name:"White Bread",cat:"bread",price:1200,desc:"Soft white family bread",img:"https://images.unsplash.com/photo-1585478259715-876acc5be8eb?w=500"},
+{id:3,name:"Wheat Bread",cat:"bread",price:1800,desc:"Healthy wheat bread",img:"https://images.unsplash.com/photo-1530610476181-d83430b64dcd?w=500"},
+{id:4,name:"Croissant",cat:"bread",price:2000,desc:"Flaky butter croissant",img:"https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=500"},
+{id:5,name:"Chocolate Bread",cat:"bread",price:2500,desc:"Sweet chocolate bread",img:"https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=500"},
+{id:6,name:"Coconut Bread",cat:"bread",price:2200,desc:"Fresh coconut bread",img:"https://images.unsplash.com/photo-1595535873420-a599195b3f4a?w=500"},
+{id:7,name:"Milk Bread",cat:"bread",price:1600,desc:"Soft milk bread",img:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500"},
+{id:8,name:"Garlic Bread",cat:"bread",price:2800,desc:"Garlic butter bread",img:"https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?w=500"},
+{id:9,name:"Bread + Suya",cat:"combo",price:3500,old:4500,desc:"Agege Bread + Spicy Suya",img:"https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=500"},
+{id:10,name:"Bread + Sardine",cat:"combo",price:3000,old:4000,desc:"Bread + Sardine + Pepper",img:"https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500"},
+{id:11,name:"Bread + Akara",cat:"combo",price:2800,old:3500,desc:"Bread + Hot Akara",img:"https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=500"},
+{id:12,name:"Bread + Egg Sauce",cat:"combo",price:3200,old:4200,desc:"Bread + Egg Sauce + Tea",img:"https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=500"},
+{id:13,name:"Bread + Chicken",cat:"combo",price:4500,old:5500,desc:"Bread + Grilled Chicken",img:"https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?w=500"},
+{id:14,name:"Family Breakfast Box",cat:"combo",price:12000,old:15000,desc:"4 Breads + Egg + Tea + Akara",img:"https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=500"},
+];
+let currentUser=null;let cart=[];let currentOrder=null;
+function cleanPhone(p){return p.replace(/[^0-9]/g,'');}
+async function signup(){
+  let name=document.getElementById('suName').value.trim(),phone=cleanPhone(document.getElementById('suPhone').value),pass=document.getElementById('suPass').value.trim();
+  if(!name||!phone||!pass) return alert('Please fill in Name, Phone and Password');
+  let local = getLocalUsers();
+  if(local[phone]) return alert('This phone already has an account. Please Login.');
+  let user={name,phone,pass,orders:{},totalSpent:0,createdAt:Date.now()};
+  saveLocalUser(user); syncToCloud(user);
+  currentUser=user;localStorage.setItem('kelly_phone',phone);
+  alert('Account created successfully! Welcome '+name); enterApp();
+}
+async function login(){
+  let phone=cleanPhone(document.getElementById('liPhone').value),pass=document.getElementById('liPass').value.trim();
+  if(!phone||!pass) return alert('Please enter Phone and Password');
+  let local = getLocalUsers(); let user = local[phone];
+  if(!user){ try{ user = await dbGet('users/'+phone); if(user) saveLocalUser(user); }catch(e){} }
+  if(!user) return alert('No account found for this phone. Please create an account first.');
+  if(user.pass!==pass) return alert('Incorrect password');
+  currentUser=user;localStorage.setItem('kelly_phone',phone);enterApp();
+}
+function logout(){currentUser=null;localStorage.removeItem('kelly_phone');document.getElementById('mainApp').classList.add('hidden');document.getElementById('landing').classList.remove('hidden');}
+function enterApp(){document.getElementById('landing').classList.add('hidden');document.getElementById('mainApp').classList.remove('hidden');document.querySelectorAll('.userName').forEach(e=>e.innerText=currentUser.name);document.getElementById('cName').value=currentUser.name;document.getElementById('cPhone').value=currentUser.phone;show('home');}
+function show(id,btn){['home','combo','cart','track','profile','admin'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');if(btn){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}render();updateTrack();}
+function card(p){return `<div class="card"><img src="${p.img}"><div class="in"><h3>${p.name}</h3><p>${p.desc}</p>${p.old?`<span class="old">₦${p.old.toLocaleString()}</span> `:''}<span class="price">₦${p.price.toLocaleString()}</span><button class="btn" onclick="add(${p.id})">Add to Cart +</button></div></div>`}
+function render(){if(!currentUser)return;document.getElementById('breadList').innerHTML=products.filter(p=>p.cat=='bread').map(card).join('');document.getElementById('comboList').innerHTML=products.filter(p=>p.cat=='combo').map(card).join('');let total=0,html='';cart.forEach((c,i)=>{let p=products.find(x=>x.id==c.id);let t=p.price*c.qty;total+=t;html+=`<div class="cart-item"><div><b>${p.name}</b><br>₦${p.price.toLocaleString()} x ${c.qty} = ₦${t.toLocaleString()}</div><div><button onclick="chg(${i},-1)">-</button> ${c.qty} <button onclick="chg(${i},1)">+</button> <button onclick="rem(${i})">Remove</button></div></div>`});document.getElementById('cartItems').innerHTML=html||'<p>Cart is empty</p>';document.getElementById('cartTotal').innerText='₦'+total.toLocaleString();document.getElementById('cartCount').innerText=cart.reduce((a,c)=>a+c.qty,0);document.getElementById('pPhone').innerText=currentUser.phone;let myOrders=currentUser.orders?Object.values(currentUser.orders):[];document.getElementById('pOrders').innerText=myOrders.length;document.getElementById('pSpent').innerText='₦'+(currentUser.totalSpent||0).toLocaleString();document.getElementById('myHistory').innerHTML=myOrders.map(o=>`<div class="histItem"><b>${o.no}</b> - ${o.date}<br>${o.items}<br>Total: ₦${o.total.toLocaleString()} - ${o.pay} - Status: <b>${o.status||'Awaiting Confirmation'}</b></div>`).join('')||'<p>You have not placed an order yet.</p>';document.getElementById('adminProducts').innerHTML=products.map(p=>`<div style="background:#fff;padding:10px;border-radius:12px;margin:8px 0"><b>${p.name}</b><br><input type="number" value="${p.price}" onchange="editPrice(${p.id},this.value)"></div>`).join('');}
+function add(id){let f=cart.find(c=>c.id==id);if(f)f.qty++;else cart.push({id,qty:1});render();alert('Added to cart!');}
+function chg(i,d){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);render();}
+function rem(i){cart.splice(i,1);render();}
+function editPrice(id,val){products.find(x=>x.id==id).price=parseInt(val);render();}
+let clicks=0;document.getElementById('logoBtn').onclick=()=>{clicks++;if(clicks>=5){clicks=0;show('admin');loadAdmin();alert('Admin opened');}};
+async function loadAdmin(){try{let allUsersData=getLocalUsers();let cloud=await dbGet('users');if(cloud) allUsersData={...allUsersData,...cloud};let allOrders=[];Object.values(allUsersData).forEach(u=>{if(u.orders)Object.values(u.orders).forEach(o=>allOrders.push({...o,user:u.name,phone:u.phone,userPhone:u.phone}));});document.getElementById('allUsers').innerText=Object.keys(allUsersData).length;document.getElementById('orderCount').innerText=allOrders.length;document.getElementById('revenue').innerText='₦'+allOrders.reduce((a,o)=>a+o.total,0).toLocaleString();document.getElementById('allUsersList').innerHTML=Object.values(allUsersData).map(u=>`<div class="histItem"><b>${u.name}</b> - ${u.phone}<br>Orders: ${u.orders?Object.keys(u.orders).length:0} | Spent: ₦${(u.totalSpent||0).toLocaleString()}</div>`).join('');document.getElementById('allOrdersList').innerHTML=allOrders.map(o=>`<div class="histItem"><b>${o.no}</b> - ${o.user} (${o.phone})<br>${o.items} - ₦${o.total.toLocaleString()} - ${o.date}<br>Payment: ${o.pay} | Status: <b>${o.status||'Awaiting Confirmation'}</b><br>${o.status=='Confirmed'?'<span style="color:green">Confirmed - You can now prepare and dispatch</span>':'<span style="color:red">DO NOT DISPATCH YET - Confirm payment / call first</span>'}<br><button class="btn btnGreen" onclick="confirmOrder('${o.userPhone}','${o.no}')">Confirm Order - I Have Verified Payment / Call</button></div>`).join('')||'<p>No orders yet</p>';}catch(e){let allUsersData=getLocalUsers();document.getElementById('allUsers').innerText=Object.keys(allUsersData).length;}}
+async function confirmOrder(userPhone,orderNo){if(!confirm('Have you checked your bank app / spoken to the customer on phone? Only confirm if YES.'))return;try{await dbPatch('users/'+userPhone+'/orders/'+orderNo, {status:'Confirmed'});}catch(e){}let all=getLocalUsers();if(all[userPhone]&&all[userPhone].orders&&all[userPhone].orders[orderNo]){all[userPhone].orders[orderNo].status='Confirmed';localStorage.setItem('kelly_users',JSON.stringify(all));}if(currentUser&&currentUser.phone==userPhone&&currentUser.orders[orderNo]) currentUser.orders[orderNo].status='Confirmed';alert('Order '+orderNo+' confirmed. You can now prepare and give to rider.');loadAdmin();}
+function adminLogin(){if(document.getElementById('adminPass').value=='kelly123'){document.getElementById('adminLogin').classList.add('hidden');document.getElementById('adminPanel').classList.remove('hidden');loadAdmin();}else alert('Incorrect password');}
+function showBank(){let v=document.getElementById('cPay').value;document.getElementById('bankDetails').classList.toggle('hidden',v!='Bank Transfer');document.getElementById('podDetails').classList.toggle('hidden',v!='Pay on Delivery');}
+function copyAcct(){navigator.clipboard.writeText('7048554103');alert('Copied: 7048554103 - Sunday Tukoka David');}
+function sendReceipt(){let msg=currentOrder?`Hello Kelly Emporium! My order is ${currentOrder.no}. I have made payment for ${currentOrder.total}. I am sending my receipt now for confirmation.`:`Hello Kelly Emporium! I have made payment. Account 7048554103 - Sunday Tukoka David. I am sending my receipt now for confirmation.`;window.open(`https://wa.me/2347048554103?text=${encodeURIComponent(msg)}`,'_blank');}
+function callConfirm(){window.location.href='tel:07048554103';}
+function callDelivery(){window.location.href='tel:08107471384';}
+async function placeOrder(){
+    let name=document.getElementById('cName').value,phone=document.getElementById('cPhone').value,state=document.getElementById('cState').value,addr=document.getElementById('cAddr').value,pay=document.getElementById('cPay').value;
+    if(cart.length==0) return alert('Your cart is empty');if(!name||!phone||!state||!addr) return alert('Please fill in all delivery details');if(state!='Lagos'&&state!='Ogun State') return alert('We currently deliver to Lagos and Ogun State only');
+    let total=cart.reduce((a,c)=>{let p=products.find(x=>x.id==c.id);return a+p.price*c.qty},0);
+    let orderNo='KE-'+Math.floor(Math.random()*9000+1000);let items=cart.map(c=>{let p=products.find(x=>x.id==c.id);return p.name+' x '+c.qty}).join(', ');
+    let status=pay=='Bank Transfer'?'Awaiting Payment Confirmation - Customer must send receipt and call':'Awaiting Confirmation - Customer must call to confirm';
+    currentOrder={no:orderNo,start:Date.now(),total,state,name,pay,status};
+    let orderRec={no:orderNo,date:new Date().toLocaleString(),items,total,pay,state,address:addr,status};
+    let newTotal=(currentUser.totalSpent||0)+total;
+    currentUser.totalSpent=newTotal; if(!currentUser.orders) currentUser.orders={}; currentUser.orders[orderNo]=orderRec;
+    saveLocalUser(currentUser); syncToCloud(currentUser);
+    try{ await dbSet('users/'+currentUser.phone+'/orders/'+orderNo, orderRec); }catch(e){}
+    cart=[];render();
+    let msg=pay=='Bank Transfer'?`<div class="warnBox"><b>Order Placed - ${orderNo} - Awaiting Payment Confirmation</b><br>Step 1: Transfer to <b>7048554103 - Sunday Tukoka David (OPay)</b><br>Step 2: Send your receipt on WhatsApp<br>Step 3: Call <b>07048554103</b> to confirm we received it.<br><b>We will NOT prepare your order until we confirm payment.</b><br><button class="btn btnGreen" onclick="sendReceipt()">Send Receipt on WhatsApp</button><a class="callLink" href="tel:+2347048554103">📞 TAP TO CALL TO CONFIRM - 07048554103</a></div>`:`<div class="warnBox"><b>Order Placed - ${orderNo} - Awaiting Confirmation</b><br>Please call <b>07048554103</b> now to confirm your Pay on Delivery order is real.<br><b>We will NOT dispatch the rider until you confirm by phone call.</b><br><a class="callLink" href="tel:+2347048554103">📞 TAP TO CALL TO CONFIRM - 07048554103</a></div>`;
+    document.getElementById('orderMsg').innerHTML=msg;show('track');
+}
+function updateTrack(){if(!currentOrder){document.getElementById('trackEmpty').classList.remove('hidden');document.getElementById('trackBox').classList.add('hidden');return;}document.getElementById('trackEmpty').classList.add('hidden');document.getElementById('trackBox').classList.remove('hidden');document.getElementById('tOrderNo').innerText=currentOrder.no;document.getElementById('tOrderTime').innerText=new Date(currentOrder.start).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});let isConfirmed=currentOrder.status=='Confirmed';document.getElementById('confirmBox').classList.toggle('hidden',isConfirmed);if(!isConfirmed){document.getElementById('confirmTitle').innerText=currentOrder.pay=='Bank Transfer'?'Awaiting Payment Confirmation':'Awaiting Confirmation - Please Call';document.getElementById('confirmText').innerText=currentOrder.pay=='Bank Transfer'?'Please send your receipt on WhatsApp and call 07048554103. We will check our account and confirm. Delivery timer will start only after confirmation.':'Please call 07048554103 to confirm your order. Delivery will not start until you confirm.';}let elapsed=isConfirmed?Math.floor((Date.now()-currentOrder.start)/1000/60):0;let pct=isConfirmed?Math.min(100,Math.floor((elapsed/40)*100)):0;let left=Math.max(0,40-elapsed);document.getElementById('progressFill').style.width=pct+'%';document.getElementById('progressPct').innerText=isConfirmed?(pct+'% - '+(pct<30?'Bread is in the oven':pct<60?'Order has been packed':pct<95?'Delivery rider is on the way':'Delivery rider should have arrived')):'0% - Waiting for confirmation';document.getElementById('progressMins').innerText=isConfirmed?(left+' minutes remaining'):'Delivery timer is paused until confirmation';document.getElementById('trackStatus').innerText=isConfirmed?(pct>=100?'Time is complete. If the rider has not arrived, please call.':'Delivery is in progress...'):'Status: Awaiting Confirmation. Please call 07048554103.';}
+setInterval(updateTrack,10000);
+(function(){let saved=localStorage.getItem('kelly_phone');if(saved){let all=getLocalUsers();if(all[saved]){currentUser=all[saved];enterApp();}}})();
+</script>
+</body>
+</html>
