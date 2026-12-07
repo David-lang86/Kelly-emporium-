@@ -1,0 +1,23 @@
+{
+  "name": "Kelly Emporium",
+  "short_name": "Kelly Emporium",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF8E1",
+  "theme_color": "#8B4513",
+  "description": "Fresh Bread - Lagos & Ogun Only - Delivered in 40 Minutes",
+  "icons": [
+    {
+      "src": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=512",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=192",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
